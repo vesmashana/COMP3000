@@ -1,0 +1,50 @@
+services:
+  wavsep:
+    image: zaproxy/wavsep
+    networks: [targets]
+
+  juiceshop:
+    image: bkimminich/juice-shop
+    networks: [targets]
+
+  webgoat:
+    image: webgoat/webgoat
+    networks: [targets]
+
+  dvwa:
+    image: ghcr.io/digininja/dvwa:latest
+    environment:
+      - DB_SERVER=dvwa-db
+    depends_on: [dvwa-db]
+    networks: [targets]
+
+  dvwa-db:
+    image: mariadb:10
+    environment:
+      - MYSQL_ROOT_PASSWORD=dvwa
+      - MYSQL_DATABASE=dvwa
+      - MYSQL_USER=dvwa
+      - MYSQL_PASSWORD=p@ssw0rd
+    networks: [targets]
+    volumes:
+      - dvwa-db-data:/var/lib/mysql
+
+  bwapp:
+    image: raesene/bwapp
+    networks: [targets]
+
+  benchmark:
+    image: kaakaww/owasp-benchmark
+    networks: [targets]
+
+  proxy:
+    build: ./proxy_layer
+    networks: [targets, control]
+    ports:
+      - "127.0.0.1:9000:9000"
+
+networks:
+  targets: { internal: true }
+  control: {}
+volumes:
+  dvwa-db-data:
