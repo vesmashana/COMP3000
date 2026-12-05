@@ -14,7 +14,8 @@ evidence_update_module = import_module("Program_components.9_evidence_update")
 
 
 def main():
-    initiation_module.initiation()
+    url = initiation_module.initiation()
+    crawler_module.initial_crawl(url)
 
 if __name__ == "__main__":
     main()
