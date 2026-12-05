@@ -39,6 +39,10 @@ services:
 
   proxy:
     build: ./proxy_layer
+    environment:
+      - SCOPE_HOSTS=wavsep,juiceshop,webgoat,dvwa,bwapp,benchmark
+      - SCOPE_PORTS=80,3000,8080,8443
+      - SCOPE_DENY_PATHS=/wavsep/wavsep-install,/setup.php,/install.php,/logout
     networks: [targets, control]
     ports:
       - "127.0.0.1:9000:9000"
